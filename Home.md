@@ -2,6 +2,7 @@ Welcome to the Myth-Scripts wiki!
 
 Currently checking on some issues with Myth_Rec_to_Vid.py
 Tracked the issue down to a couple of things:
+
 1. The throttling method of tmdb api limits each query to 40 returns per minute and as a shared key service that means for everyone simultaneously. Adjusted line 167 in tmdb3.py to 15. Will consider filing an enhancement request to Myth Dev to make everyone acquire their own key and input into general settings
 
 2. The next issue lies also within myth where the method 'update()' for a video object will fail if the metadata contains a 'videocategory' type the does not exist in that table.
